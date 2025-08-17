@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    h1 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border: 2px solid #333;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    p {
+      font-size: 16px;
+      margin-top: 10px;
+      color: #555;
+    }
+    #guess-history {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>🎲 Guess the Number</h1>
+    <p>I’ve picked a number between 1 and 100.</p>
+    <input type="number" id="guess" placeholder="Enter your guess" />
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+    <p id="message"></p>
+    <p id="attempts"></p>
+    <div id="guess-history"><b>Guesses:</b> None</div>
+  </div>
+
+  <script>
+    // Generate random number
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+    let guesses = [];
+
+    function checkGuess() {
+      const userGuess = parseInt(document.getElementById("guess").value);
+      attempts++;
+
+      if (isNaN(userGuess)) {
+        document.getElementById("message").textContent = "⚠️ Please enter a number!";
+        return;
+      }
+
+      guesses.push(userGuess);
+
+      let message = "";
+      if (userGuess === secretNumber) {
+        message = `🎉 Correct! The number was ${secretNumber}`;
+        document.getElementById("message").style.color = "green";
+      } else {
+        let diff = Math.abs(userGuess - secretNumber);
+        if (userGuess < secretNumber) {
+          message = "📉 Too low!";
+        } else {
+          message = "📈 Too high!";
+        }
+
+        if (diff <= 5) {
+          message += " 🔥 Very close!";
+        } else if (diff <= 10) {
+          message += " 🙂 Close!";
+        } else {
+          message += " ❄️ Far away.";
+        }
+      }
+
+      document.getElementById("message").textContent = message;
+      document.getElementById("attempts").textContent = `Attempts: ${attempts}`;
+      document.getElementById("guess-history").innerHTML = `<b>Guesses:</b> ${guesses.join(", ")}`;
+    }
+  </script>
+</body>
+</html>
